@@ -1,0 +1,304 @@
+{
+  "model_name": "LogisticRegression (default)",
+  "model_stage": "Stage 4A (Experimental — Nashik Only)",
+  "model_file": "nashik_rain_logreg.joblib",
+  "pipeline_steps": [
+    "StandardScaler",
+    "LogisticRegression"
+  ],
+  "class_weight": null,
+  "decision_threshold": 0.5,
+  "target_definition": "Next calendar day rain_sum >= 1.0 mm (1 = Rain, 0 = No Rain)",
+  "rain_threshold_mm": 1.0,
+  "location": "Nashik, Maharashtra, India",
+  "data_source": "data/nashik_daily_weather_2016_2025.csv (Open-Meteo ERA5 reanalysis)",
+  "trained_at_utc": "2026-12-19T08:30:05+00:00",
+  "feature_names": [
+    "temperature_2m_min",
+    "temperature_2m_max",
+    "temperature_2m_mean",
+    "relative_humidity_2m_mean",
+    "rain_sum",
+    "wind_speed_10m_max",
+    "wind_speed_10m_mean",
+    "cloud_cover_mean",
+    "pressure_msl_mean"
+  ],
+  "preparation": {
+    "raw_csv_rows": 3653,
+    "usable_supervised_rows": 3652,
+    "dropped_rows": 1,
+    "precipitation_sum_identical_to_rain_sum": true,
+    "excluded_columns": [
+      "date",
+      "target_date",
+      "next_day_rain_mm",
+      "target_rain_next_day",
+      "precipitation_sum"
+    ]
+  },
+  "splits": {
+    "train": {
+      "rows": 2921,
+      "input_date_min": "2016-01-01",
+      "input_date_max": "2023-12-30",
+      "target_date_min": "2016-01-02",
+      "target_date_max": "2023-12-31",
+      "class_distribution": {
+        "total": 2921,
+        "no_rain_0": 1953,
+        "rain_1": 968,
+        "no_rain_pct": 66.86,
+        "rain_pct": 33.14
+      }
+    },
+    "validation": {
+      "rows": 366,
+      "input_date_min": "2023-12-31",
+      "input_date_max": "2024-12-30",
+      "target_date_min": "2024-01-01",
+      "target_date_max": "2024-12-31",
+      "class_distribution": {
+        "total": 366,
+        "no_rain_0": 238,
+        "rain_1": 128,
+        "no_rain_pct": 65.03,
+        "rain_pct": 34.97
+      }
+    },
+    "test": {
+      "rows": 365,
+      "input_date_min": "2024-12-31",
+      "input_date_max": "2025-12-30",
+      "target_date_min": "2025-01-01",
+      "target_date_max": "2025-12-31",
+      "class_distribution": {
+        "total": 365,
+        "no_rain_0": 209,
+        "rain_1": 156,
+        "no_rain_pct": 57.26,
+        "rain_pct": 42.74
+      }
+    }
+  },
+  "selection_criterion": "Highest validation (2024) F1-score, tie-broken by validation ROC-AUC. Test set (2025) was untouched until final evaluation.",
+  "validation_candidates": [
+    {
+      "name": "LogisticRegression (default)",
+      "class_weight": null,
+      "validation_metrics": {
+        "accuracy": 0.9454,
+        "precision": 0.9091,
+        "recall": 0.9375,
+        "f1_score": 0.9231,
+        "roc_auc": 0.9857,
+        "confusion_matrix": [
+          [
+            226,
+            12
+          ],
+          [
+            8,
+            120
+          ]
+        ],
+        "tn": 226,
+        "fp": 12,
+        "fn": 8,
+        "tp": 120,
+        "class_distribution": {
+          "total": 366,
+          "no_rain_0": 238,
+          "rain_1": 128,
+          "no_rain_pct": 65.03,
+          "rain_pct": 34.97
+        }
+      }
+    },
+    {
+      "name": "LogisticRegression (balanced class weights)",
+      "class_weight": "balanced",
+      "validation_metrics": {
+        "accuracy": 0.9399,
+        "precision": 0.8786,
+        "recall": 0.9609,
+        "f1_score": 0.9179,
+        "roc_auc": 0.9853,
+        "confusion_matrix": [
+          [
+            221,
+            17
+          ],
+          [
+            5,
+            123
+          ]
+        ],
+        "tn": 221,
+        "fp": 17,
+        "fn": 5,
+        "tp": 123,
+        "class_distribution": {
+          "total": 366,
+          "no_rain_0": 238,
+          "rain_1": 128,
+          "no_rain_pct": 65.03,
+          "rain_pct": 34.97
+        }
+      }
+    }
+  ],
+  "baseline_name": "Majority-Class Baseline (DummyClassifier: most_frequent, fit on 2016–2023)",
+  "baseline_validation_metrics": {
+    "accuracy": 0.6503,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1_score": 0.0,
+    "roc_auc": 0.5,
+    "confusion_matrix": [
+      [
+        238,
+        0
+      ],
+      [
+        128,
+        0
+      ]
+    ],
+    "tn": 238,
+    "fp": 0,
+    "fn": 128,
+    "tp": 0,
+    "class_distribution": {
+      "total": 366,
+      "no_rain_0": 238,
+      "rain_1": 128,
+      "no_rain_pct": 65.03,
+      "rain_pct": 34.97
+    }
+  },
+  "baseline_test_metrics": {
+    "accuracy": 0.5726,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1_score": 0.0,
+    "roc_auc": 0.5,
+    "confusion_matrix": [
+      [
+        209,
+        0
+      ],
+      [
+        156,
+        0
+      ]
+    ],
+    "tn": 209,
+    "fp": 0,
+    "fn": 156,
+    "tp": 0,
+    "class_distribution": {
+      "total": 365,
+      "no_rain_0": 209,
+      "rain_1": 156,
+      "no_rain_pct": 57.26,
+      "rain_pct": 42.74
+    }
+  },
+  "validation_metrics": {
+    "accuracy": 0.9454,
+    "precision": 0.9091,
+    "recall": 0.9375,
+    "f1_score": 0.9231,
+    "roc_auc": 0.9857,
+    "confusion_matrix": [
+      [
+        226,
+        12
+      ],
+      [
+        8,
+        120
+      ]
+    ],
+    "tn": 226,
+    "fp": 12,
+    "fn": 8,
+    "tp": 120,
+    "class_distribution": {
+      "total": 366,
+      "no_rain_0": 238,
+      "rain_1": 128,
+      "no_rain_pct": 65.03,
+      "rain_pct": 34.97
+    }
+  },
+  "test_metrics": {
+    "accuracy": 0.9342,
+    "precision": 0.9286,
+    "recall": 0.9167,
+    "f1_score": 0.9226,
+    "roc_auc": 0.9846,
+    "confusion_matrix": [
+      [
+        198,
+        11
+      ],
+      [
+        13,
+        143
+      ]
+    ],
+    "tn": 198,
+    "fp": 11,
+    "fn": 13,
+    "tp": 143,
+    "class_distribution": {
+      "total": 365,
+      "no_rain_0": 209,
+      "rain_1": 156,
+      "no_rain_pct": 57.26,
+      "rain_pct": 42.74
+    }
+  },
+  "intercept": -1.698,
+  "coefficients": [
+    {
+      "feature": "rain_sum",
+      "coefficient": 1.5132
+    },
+    {
+      "feature": "temperature_2m_min",
+      "coefficient": 1.2227
+    },
+    {
+      "feature": "cloud_cover_mean",
+      "coefficient": 1.1663
+    },
+    {
+      "feature": "relative_humidity_2m_mean",
+      "coefficient": 0.8937
+    },
+    {
+      "feature": "wind_speed_10m_mean",
+      "coefficient": -0.5318
+    },
+    {
+      "feature": "wind_speed_10m_max",
+      "coefficient": 0.5056
+    },
+    {
+      "feature": "pressure_msl_mean",
+      "coefficient": -0.3342
+    },
+    {
+      "feature": "temperature_2m_max",
+      "coefficient": -0.2881
+    },
+    {
+      "feature": "temperature_2m_mean",
+      "coefficient": -0.1794
+    }
+  ],
+  "limitations": "Experimental baseline trained solely on Nashik's 2016–2023 ERA5 daily history. Demonstrates held-out 2025 historical inference only (not live tomorrow forecasts)."
+}

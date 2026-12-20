@@ -1,0 +1,1779 @@
+{
+  "stage": "Stage 5 — Machine Learning Model Comparison Lab",
+  "location": "Nashik, Maharashtra, India",
+  "generated_at_utc": "2026-12-19T08:33:38+00:00",
+  "random_seed": 42,
+  "decision_threshold": 0.5,
+  "rain_threshold_mm": 1.0,
+  "primary_selection_metric": "Validation (2024) F1-score (tie-break: Validation ROC-AUC)",
+  "best_validation_model_key": "random_forest",
+  "best_validation_model_name": "Random Forest",
+  "best_validation_f1": 0.9344,
+  "active_live_model_key": "logistic_regression",
+  "active_live_model_note": "Stage 4B live outlook continues using the original Logistic Regression model (models/nashik_rain_logreg.joblib). It was NOT automatically replaced.",
+  "feature_names": [
+    "temperature_2m_min",
+    "temperature_2m_max",
+    "temperature_2m_mean",
+    "relative_humidity_2m_mean",
+    "rain_sum",
+    "wind_speed_10m_max",
+    "wind_speed_10m_mean",
+    "cloud_cover_mean",
+    "pressure_msl_mean"
+  ],
+  "preparation": {
+    "raw_csv_rows": 3653,
+    "usable_supervised_rows": 3652,
+    "dropped_rows": 1,
+    "precipitation_sum_identical_to_rain_sum": true,
+    "excluded_columns": [
+      "date",
+      "target_date",
+      "next_day_rain_mm",
+      "target_rain_next_day",
+      "precipitation_sum"
+    ]
+  },
+  "splits": {
+    "train": {
+      "rows": 2921,
+      "input_date_min": "2016-01-01",
+      "input_date_max": "2023-12-30",
+      "target_date_min": "2016-01-02",
+      "target_date_max": "2023-12-31",
+      "class_distribution": {
+        "total": 2921,
+        "no_rain_0": 1953,
+        "rain_1": 968,
+        "no_rain_pct": 66.86,
+        "rain_pct": 33.14
+      }
+    },
+    "validation": {
+      "rows": 366,
+      "input_date_min": "2023-12-31",
+      "input_date_max": "2024-12-30",
+      "target_date_min": "2024-01-01",
+      "target_date_max": "2024-12-31",
+      "class_distribution": {
+        "total": 366,
+        "no_rain_0": 238,
+        "rain_1": 128,
+        "no_rain_pct": 65.03,
+        "rain_pct": 34.97
+      }
+    },
+    "test": {
+      "rows": 365,
+      "input_date_min": "2024-12-31",
+      "input_date_max": "2025-12-30",
+      "target_date_min": "2025-01-01",
+      "target_date_max": "2025-12-31",
+      "class_distribution": {
+        "total": 365,
+        "no_rain_0": 209,
+        "rain_1": 156,
+        "no_rain_pct": 57.26,
+        "rain_pct": 42.74
+      }
+    }
+  },
+  "models": [
+    {
+      "key": "majority_baseline",
+      "name": "Majority-Class Baseline",
+      "short_name": "Majority",
+      "kind": "baseline",
+      "model_file": null,
+      "hyperparameters": {
+        "strategy": "most_frequent"
+      },
+      "importance_type": null,
+      "feature_importances": [],
+      "description": "Always predicts the most common training class (No Rain).",
+      "train_metrics": {
+        "accuracy": 0.6686,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "roc_auc": 0.5,
+        "confusion_matrix": [
+          [
+            1953,
+            0
+          ],
+          [
+            968,
+            0
+          ]
+        ],
+        "tn": 1953,
+        "fp": 0,
+        "fn": 968,
+        "tp": 0,
+        "class_distribution": {
+          "total": 2921,
+          "no_rain_0": 1953,
+          "rain_1": 968,
+          "no_rain_pct": 66.86,
+          "rain_pct": 33.14
+        }
+      },
+      "validation_metrics": {
+        "accuracy": 0.6503,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "roc_auc": 0.5,
+        "confusion_matrix": [
+          [
+            238,
+            0
+          ],
+          [
+            128,
+            0
+          ]
+        ],
+        "tn": 238,
+        "fp": 0,
+        "fn": 128,
+        "tp": 0,
+        "class_distribution": {
+          "total": 366,
+          "no_rain_0": 238,
+          "rain_1": 128,
+          "no_rain_pct": 65.03,
+          "rain_pct": 34.97
+        }
+      },
+      "validation_roc": {
+        "fpr": [
+          0.0,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          1.0
+        ],
+        "auc": 0.5
+      },
+      "test_metrics": {
+        "accuracy": 0.5726,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "roc_auc": 0.5,
+        "confusion_matrix": [
+          [
+            209,
+            0
+          ],
+          [
+            156,
+            0
+          ]
+        ],
+        "tn": 209,
+        "fp": 0,
+        "fn": 156,
+        "tp": 0,
+        "class_distribution": {
+          "total": 365,
+          "no_rain_0": 209,
+          "rain_1": 156,
+          "no_rain_pct": 57.26,
+          "rain_pct": 42.74
+        }
+      },
+      "test_roc": {
+        "fpr": [
+          0.0,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          1.0
+        ],
+        "auc": 0.5
+      }
+    },
+    {
+      "key": "persistence_baseline",
+      "name": "Persistence Baseline",
+      "short_name": "Persistence",
+      "kind": "baseline",
+      "model_file": null,
+      "hyperparameters": {
+        "rule": "rain_sum_today >= 1.0 mm"
+      },
+      "importance_type": null,
+      "feature_importances": [],
+      "description": "Predicts tomorrow will have the same rain/no-rain status as today.",
+      "train_metrics": {
+        "accuracy": 0.9124,
+        "precision": 0.8678,
+        "recall": 0.8678,
+        "f1_score": 0.8678,
+        "roc_auc": null,
+        "confusion_matrix": [
+          [
+            1825,
+            128
+          ],
+          [
+            128,
+            840
+          ]
+        ],
+        "tn": 1825,
+        "fp": 128,
+        "fn": 128,
+        "tp": 840,
+        "class_distribution": {
+          "total": 2921,
+          "no_rain_0": 1953,
+          "rain_1": 968,
+          "no_rain_pct": 66.86,
+          "rain_pct": 33.14
+        }
+      },
+      "validation_metrics": {
+        "accuracy": 0.9344,
+        "precision": 0.9062,
+        "recall": 0.9062,
+        "f1_score": 0.9062,
+        "roc_auc": null,
+        "confusion_matrix": [
+          [
+            226,
+            12
+          ],
+          [
+            12,
+            116
+          ]
+        ],
+        "tn": 226,
+        "fp": 12,
+        "fn": 12,
+        "tp": 116,
+        "class_distribution": {
+          "total": 366,
+          "no_rain_0": 238,
+          "rain_1": 128,
+          "no_rain_pct": 65.03,
+          "rain_pct": 34.97
+        }
+      },
+      "test_metrics": {
+        "accuracy": 0.9233,
+        "precision": 0.9103,
+        "recall": 0.9103,
+        "f1_score": 0.9103,
+        "roc_auc": null,
+        "confusion_matrix": [
+          [
+            195,
+            14
+          ],
+          [
+            14,
+            142
+          ]
+        ],
+        "tn": 195,
+        "fp": 14,
+        "fn": 14,
+        "tp": 142,
+        "class_distribution": {
+          "total": 365,
+          "no_rain_0": 209,
+          "rain_1": 156,
+          "no_rain_pct": 57.26,
+          "rain_pct": 42.74
+        }
+      }
+    },
+    {
+      "key": "logistic_regression",
+      "name": "Logistic Regression",
+      "short_name": "LogReg",
+      "kind": "ml_model",
+      "model_file": "nashik_rain_logreg.joblib",
+      "is_live_model": true,
+      "hyperparameters": {
+        "scaler": "StandardScaler",
+        "class_weight": null,
+        "max_iter": 1000,
+        "random_state": 42
+      },
+      "importance_type": "Standardized linear coefficient (signed: + pushes toward rain, − pushes toward dry)",
+      "feature_importances": [
+        {
+          "feature": "rain_sum",
+          "value": 1.5132
+        },
+        {
+          "feature": "temperature_2m_min",
+          "value": 1.2227
+        },
+        {
+          "feature": "cloud_cover_mean",
+          "value": 1.1663
+        },
+        {
+          "feature": "relative_humidity_2m_mean",
+          "value": 0.8937
+        },
+        {
+          "feature": "wind_speed_10m_mean",
+          "value": -0.5318
+        },
+        {
+          "feature": "wind_speed_10m_max",
+          "value": 0.5056
+        },
+        {
+          "feature": "pressure_msl_mean",
+          "value": -0.3342
+        },
+        {
+          "feature": "temperature_2m_max",
+          "value": -0.2881
+        },
+        {
+          "feature": "temperature_2m_mean",
+          "value": -0.1794
+        }
+      ],
+      "description": "Existing Stage 4A linear model (kept as the active Stage 4B live outlook model).",
+      "train_metrics": {
+        "accuracy": 0.9223,
+        "precision": 0.8746,
+        "recall": 0.8936,
+        "f1_score": 0.884,
+        "roc_auc": 0.9714,
+        "confusion_matrix": [
+          [
+            1829,
+            124
+          ],
+          [
+            103,
+            865
+          ]
+        ],
+        "tn": 1829,
+        "fp": 124,
+        "fn": 103,
+        "tp": 865,
+        "class_distribution": {
+          "total": 2921,
+          "no_rain_0": 1953,
+          "rain_1": 968,
+          "no_rain_pct": 66.86,
+          "rain_pct": 33.14
+        }
+      },
+      "validation_metrics": {
+        "accuracy": 0.9454,
+        "precision": 0.9091,
+        "recall": 0.9375,
+        "f1_score": 0.9231,
+        "roc_auc": 0.9857,
+        "confusion_matrix": [
+          [
+            226,
+            12
+          ],
+          [
+            8,
+            120
+          ]
+        ],
+        "tn": 226,
+        "fp": 12,
+        "fn": 8,
+        "tp": 120,
+        "class_distribution": {
+          "total": 366,
+          "no_rain_0": 238,
+          "rain_1": 128,
+          "no_rain_pct": 65.03,
+          "rain_pct": 34.97
+        }
+      },
+      "validation_roc": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.0042,
+          0.0042,
+          0.0084,
+          0.0084,
+          0.01261,
+          0.01261,
+          0.01681,
+          0.01681,
+          0.02101,
+          0.02101,
+          0.02521,
+          0.02521,
+          0.05042,
+          0.05042,
+          0.06303,
+          0.06303,
+          0.07563,
+          0.07563,
+          0.13445,
+          0.13445,
+          0.21429,
+          0.21429,
+          0.2437,
+          0.2437,
+          0.30252,
+          0.30252,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.00781,
+          0.53906,
+          0.53906,
+          0.61719,
+          0.61719,
+          0.72656,
+          0.72656,
+          0.78125,
+          0.78125,
+          0.83594,
+          0.83594,
+          0.86719,
+          0.86719,
+          0.92969,
+          0.92969,
+          0.95312,
+          0.95312,
+          0.96094,
+          0.96094,
+          0.96875,
+          0.96875,
+          0.97656,
+          0.97656,
+          0.98438,
+          0.98438,
+          0.99219,
+          0.99219,
+          1.0,
+          1.0
+        ],
+        "auc": 0.9857
+      },
+      "test_metrics": {
+        "accuracy": 0.9342,
+        "precision": 0.9286,
+        "recall": 0.9167,
+        "f1_score": 0.9226,
+        "roc_auc": 0.9846,
+        "confusion_matrix": [
+          [
+            198,
+            11
+          ],
+          [
+            13,
+            143
+          ]
+        ],
+        "tn": 198,
+        "fp": 11,
+        "fn": 13,
+        "tp": 143,
+        "class_distribution": {
+          "total": 365,
+          "no_rain_0": 209,
+          "rain_1": 156,
+          "no_rain_pct": 57.26,
+          "rain_pct": 42.74
+        }
+      },
+      "test_roc": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.00478,
+          0.00478,
+          0.00957,
+          0.00957,
+          0.01435,
+          0.01435,
+          0.01914,
+          0.01914,
+          0.02392,
+          0.02392,
+          0.02871,
+          0.02871,
+          0.03349,
+          0.03349,
+          0.04785,
+          0.04785,
+          0.05742,
+          0.05742,
+          0.07656,
+          0.07656,
+          0.08612,
+          0.08612,
+          0.11005,
+          0.11005,
+          0.16746,
+          0.16746,
+          0.17703,
+          0.17703,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.00641,
+          0.27564,
+          0.27564,
+          0.60897,
+          0.60897,
+          0.75,
+          0.75,
+          0.75641,
+          0.75641,
+          0.80128,
+          0.80128,
+          0.80769,
+          0.80769,
+          0.87821,
+          0.87821,
+          0.90385,
+          0.90385,
+          0.91667,
+          0.91667,
+          0.92949,
+          0.92949,
+          0.95513,
+          0.95513,
+          0.98077,
+          0.98077,
+          0.98718,
+          0.98718,
+          0.99359,
+          0.99359,
+          1.0,
+          1.0
+        ],
+        "auc": 0.9846
+      }
+    },
+    {
+      "key": "random_forest",
+      "name": "Random Forest",
+      "short_name": "Random Forest",
+      "kind": "ml_model",
+      "model_file": "nashik_rain_random_forest.joblib",
+      "is_live_model": false,
+      "hyperparameters": {
+        "n_estimators": 300,
+        "max_depth": null,
+        "min_samples_leaf": 2,
+        "random_state": 42
+      },
+      "importance_type": "Gini impurity importance (unsigned, sums to 1.0)",
+      "feature_importances": [
+        {
+          "feature": "rain_sum",
+          "value": 0.3308
+        },
+        {
+          "feature": "relative_humidity_2m_mean",
+          "value": 0.2282
+        },
+        {
+          "feature": "cloud_cover_mean",
+          "value": 0.185
+        },
+        {
+          "feature": "pressure_msl_mean",
+          "value": 0.0747
+        },
+        {
+          "feature": "temperature_2m_min",
+          "value": 0.0534
+        },
+        {
+          "feature": "wind_speed_10m_mean",
+          "value": 0.0413
+        },
+        {
+          "feature": "temperature_2m_max",
+          "value": 0.0342
+        },
+        {
+          "feature": "wind_speed_10m_max",
+          "value": 0.0268
+        },
+        {
+          "feature": "temperature_2m_mean",
+          "value": 0.0257
+        }
+      ],
+      "description": "Ensemble of independent decision trees voting together on rain probability.",
+      "train_metrics": {
+        "accuracy": 0.9805,
+        "precision": 0.9681,
+        "recall": 0.9731,
+        "f1_score": 0.9706,
+        "roc_auc": 0.9991,
+        "confusion_matrix": [
+          [
+            1922,
+            31
+          ],
+          [
+            26,
+            942
+          ]
+        ],
+        "tn": 1922,
+        "fp": 31,
+        "fn": 26,
+        "tp": 942,
+        "class_distribution": {
+          "total": 2921,
+          "no_rain_0": 1953,
+          "rain_1": 968,
+          "no_rain_pct": 66.86,
+          "rain_pct": 33.14
+        }
+      },
+      "validation_metrics": {
+        "accuracy": 0.9536,
+        "precision": 0.9237,
+        "recall": 0.9453,
+        "f1_score": 0.9344,
+        "roc_auc": 0.9825,
+        "confusion_matrix": [
+          [
+            228,
+            10
+          ],
+          [
+            7,
+            121
+          ]
+        ],
+        "tn": 228,
+        "fp": 10,
+        "fn": 7,
+        "tp": 121,
+        "class_distribution": {
+          "total": 366,
+          "no_rain_0": 238,
+          "rain_1": 128,
+          "no_rain_pct": 65.03,
+          "rain_pct": 34.97
+        }
+      },
+      "validation_roc": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.0042,
+          0.0042,
+          0.0084,
+          0.0084,
+          0.01261,
+          0.01261,
+          0.01681,
+          0.01681,
+          0.02101,
+          0.02101,
+          0.02521,
+          0.02521,
+          0.02941,
+          0.02941,
+          0.03361,
+          0.03361,
+          0.03782,
+          0.03782,
+          0.04202,
+          0.04202,
+          0.04622,
+          0.04622,
+          0.09664,
+          0.09664,
+          0.10504,
+          0.10504,
+          0.14286,
+          0.14286,
+          0.23529,
+          0.23529,
+          0.34874,
+          0.34874,
+          0.62185,
+          0.63866,
+          0.64706,
+          0.66387,
+          0.67647,
+          0.68487,
+          0.68908,
+          0.70168,
+          0.71008,
+          0.72689,
+          0.73529,
+          0.7437,
+          0.7479,
+          0.77311,
+          0.77731,
+          0.81513,
+          0.82353,
+          0.83613,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.125,
+          0.41406,
+          0.41406,
+          0.46875,
+          0.46875,
+          0.73438,
+          0.73438,
+          0.79688,
+          0.79688,
+          0.80469,
+          0.80469,
+          0.85938,
+          0.85938,
+          0.88281,
+          0.88281,
+          0.92188,
+          0.92188,
+          0.92969,
+          0.92969,
+          0.9375,
+          0.9375,
+          0.94531,
+          0.94531,
+          0.95312,
+          0.95312,
+          0.96094,
+          0.96094,
+          0.96875,
+          0.96875,
+          0.97656,
+          0.97656,
+          0.98438,
+          0.98438,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "auc": 0.9825
+      },
+      "test_metrics": {
+        "accuracy": 0.9342,
+        "precision": 0.9459,
+        "recall": 0.8974,
+        "f1_score": 0.9211,
+        "roc_auc": 0.986,
+        "confusion_matrix": [
+          [
+            201,
+            8
+          ],
+          [
+            16,
+            140
+          ]
+        ],
+        "tn": 201,
+        "fp": 8,
+        "fn": 16,
+        "tp": 140,
+        "class_distribution": {
+          "total": 365,
+          "no_rain_0": 209,
+          "rain_1": 156,
+          "no_rain_pct": 57.26,
+          "rain_pct": 42.74
+        }
+      },
+      "test_roc": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.00478,
+          0.00478,
+          0.00478,
+          0.00478,
+          0.00478,
+          0.00478,
+          0.00478,
+          0.00478,
+          0.01435,
+          0.01435,
+          0.01914,
+          0.01914,
+          0.02392,
+          0.02392,
+          0.02871,
+          0.02871,
+          0.03349,
+          0.03349,
+          0.03828,
+          0.03828,
+          0.04785,
+          0.04785,
+          0.05263,
+          0.05263,
+          0.0622,
+          0.0622,
+          0.06699,
+          0.06699,
+          0.07177,
+          0.07177,
+          0.07656,
+          0.07656,
+          0.10048,
+          0.10048,
+          0.10526,
+          0.10526,
+          0.11005,
+          0.11005,
+          0.11483,
+          0.11483,
+          0.11962,
+          0.11962,
+          0.32536,
+          0.33493,
+          0.41148,
+          0.42105,
+          0.42584,
+          0.44976,
+          0.45933,
+          0.47847,
+          0.49761,
+          0.51196,
+          0.52153,
+          0.5311,
+          0.54067,
+          0.55502,
+          0.56459,
+          0.56938,
+          0.60287,
+          0.63158,
+          0.65072,
+          0.66029,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.08974,
+          0.09615,
+          0.10897,
+          0.12821,
+          0.14103,
+          0.17949,
+          0.19231,
+          0.23077,
+          0.23077,
+          0.30128,
+          0.3141,
+          0.44231,
+          0.45513,
+          0.51282,
+          0.52564,
+          0.78205,
+          0.78205,
+          0.8141,
+          0.8141,
+          0.82051,
+          0.82051,
+          0.82692,
+          0.82692,
+          0.86538,
+          0.86538,
+          0.88462,
+          0.88462,
+          0.90385,
+          0.90385,
+          0.91026,
+          0.91026,
+          0.92308,
+          0.92308,
+          0.9359,
+          0.9359,
+          0.94231,
+          0.94231,
+          0.94872,
+          0.94872,
+          0.95513,
+          0.95513,
+          0.96154,
+          0.96154,
+          0.96795,
+          0.96795,
+          0.98077,
+          0.98077,
+          0.99359,
+          0.99359,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "auc": 0.986
+      }
+    },
+    {
+      "key": "gradient_boosting",
+      "name": "Gradient Boosting",
+      "short_name": "Grad Boosting",
+      "kind": "ml_model",
+      "model_file": "nashik_rain_gradient_boosting.joblib",
+      "is_live_model": false,
+      "hyperparameters": {
+        "n_estimators": 100,
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "subsample": 0.85,
+        "random_state": 42
+      },
+      "importance_type": "Gini impurity importance (unsigned, sums to 1.0)",
+      "feature_importances": [
+        {
+          "feature": "rain_sum",
+          "value": 0.7717
+        },
+        {
+          "feature": "relative_humidity_2m_mean",
+          "value": 0.1051
+        },
+        {
+          "feature": "cloud_cover_mean",
+          "value": 0.0912
+        },
+        {
+          "feature": "pressure_msl_mean",
+          "value": 0.0161
+        },
+        {
+          "feature": "temperature_2m_min",
+          "value": 0.0053
+        },
+        {
+          "feature": "wind_speed_10m_max",
+          "value": 0.0032
+        },
+        {
+          "feature": "wind_speed_10m_mean",
+          "value": 0.0028
+        },
+        {
+          "feature": "temperature_2m_mean",
+          "value": 0.0026
+        },
+        {
+          "feature": "temperature_2m_max",
+          "value": 0.002
+        }
+      ],
+      "description": "Sequential shallow decision trees where each tree corrects errors from earlier trees.",
+      "train_metrics": {
+        "accuracy": 0.9339,
+        "precision": 0.8958,
+        "recall": 0.906,
+        "f1_score": 0.9009,
+        "roc_auc": 0.9791,
+        "confusion_matrix": [
+          [
+            1851,
+            102
+          ],
+          [
+            91,
+            877
+          ]
+        ],
+        "tn": 1851,
+        "fp": 102,
+        "fn": 91,
+        "tp": 877,
+        "class_distribution": {
+          "total": 2921,
+          "no_rain_0": 1953,
+          "rain_1": 968,
+          "no_rain_pct": 66.86,
+          "rain_pct": 33.14
+        }
+      },
+      "validation_metrics": {
+        "accuracy": 0.9508,
+        "precision": 0.9231,
+        "recall": 0.9375,
+        "f1_score": 0.9302,
+        "roc_auc": 0.9846,
+        "confusion_matrix": [
+          [
+            228,
+            10
+          ],
+          [
+            8,
+            120
+          ]
+        ],
+        "tn": 228,
+        "fp": 10,
+        "fn": 8,
+        "tp": 120,
+        "class_distribution": {
+          "total": 366,
+          "no_rain_0": 238,
+          "rain_1": 128,
+          "no_rain_pct": 65.03,
+          "rain_pct": 34.97
+        }
+      },
+      "validation_roc": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0042,
+          0.0042,
+          0.0084,
+          0.0084,
+          0.01261,
+          0.01261,
+          0.01681,
+          0.01681,
+          0.02101,
+          0.02101,
+          0.02521,
+          0.02521,
+          0.02941,
+          0.02941,
+          0.03782,
+          0.03782,
+          0.04202,
+          0.04202,
+          0.04622,
+          0.04622,
+          0.07563,
+          0.07563,
+          0.13445,
+          0.13445,
+          0.15966,
+          0.16807,
+          0.17647,
+          0.17647,
+          0.21849,
+          0.21849,
+          0.2521,
+          0.2521,
+          0.29412,
+          0.30252,
+          0.31092,
+          0.31933,
+          0.33193,
+          0.34034,
+          0.34874,
+          0.36134,
+          0.36975,
+          0.40336,
+          0.41176,
+          0.43697,
+          0.44538,
+          0.45798,
+          0.47059,
+          0.47899,
+          0.5,
+          0.51681,
+          0.52941,
+          0.56303,
+          0.57983,
+          0.59664,
+          0.60924,
+          0.65126,
+          0.65546,
+          0.67647,
+          0.7437,
+          0.7521,
+          0.96639,
+          0.97059,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.00781,
+          0.10938,
+          0.11719,
+          0.14844,
+          0.23438,
+          0.24219,
+          0.25781,
+          0.30469,
+          0.3125,
+          0.33594,
+          0.35156,
+          0.36719,
+          0.375,
+          0.39062,
+          0.40625,
+          0.42969,
+          0.53125,
+          0.53125,
+          0.60156,
+          0.60156,
+          0.79688,
+          0.79688,
+          0.8125,
+          0.8125,
+          0.84375,
+          0.84375,
+          0.86719,
+          0.86719,
+          0.89844,
+          0.89844,
+          0.91406,
+          0.91406,
+          0.9375,
+          0.9375,
+          0.94531,
+          0.94531,
+          0.95312,
+          0.95312,
+          0.96094,
+          0.96094,
+          0.96875,
+          0.96875,
+          0.96875,
+          0.96875,
+          0.97656,
+          0.97656,
+          0.98438,
+          0.98438,
+          0.99219,
+          0.99219,
+          0.99219,
+          0.99219,
+          0.99219,
+          0.99219,
+          0.99219,
+          0.99219,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "auc": 0.9846
+      },
+      "test_metrics": {
+        "accuracy": 0.9288,
+        "precision": 0.9167,
+        "recall": 0.9167,
+        "f1_score": 0.9167,
+        "roc_auc": 0.985,
+        "confusion_matrix": [
+          [
+            196,
+            13
+          ],
+          [
+            13,
+            143
+          ]
+        ],
+        "tn": 196,
+        "fp": 13,
+        "fn": 13,
+        "tp": 143,
+        "class_distribution": {
+          "total": 365,
+          "no_rain_0": 209,
+          "rain_1": 156,
+          "no_rain_pct": 57.26,
+          "rain_pct": 42.74
+        }
+      },
+      "test_roc": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.00478,
+          0.00478,
+          0.00478,
+          0.00478,
+          0.00478,
+          0.00478,
+          0.00478,
+          0.00478,
+          0.00478,
+          0.00478,
+          0.00478,
+          0.00957,
+          0.00957,
+          0.00957,
+          0.00957,
+          0.01435,
+          0.01435,
+          0.01914,
+          0.01914,
+          0.02392,
+          0.02392,
+          0.02871,
+          0.02871,
+          0.03349,
+          0.03349,
+          0.03828,
+          0.03828,
+          0.04785,
+          0.04785,
+          0.05263,
+          0.05263,
+          0.06699,
+          0.06699,
+          0.07177,
+          0.07177,
+          0.07656,
+          0.07656,
+          0.08134,
+          0.08134,
+          0.09091,
+          0.09091,
+          0.10048,
+          0.10048,
+          0.11005,
+          0.11005,
+          0.1244,
+          0.1244,
+          0.14354,
+          0.14354,
+          0.17703,
+          0.1866,
+          0.23445,
+          0.24402,
+          0.2488,
+          0.25837,
+          0.27273,
+          0.27751,
+          0.29665,
+          0.30622,
+          0.311,
+          0.33014,
+          0.34928,
+          0.36842,
+          0.41148,
+          0.42584,
+          0.45455,
+          0.46411,
+          0.5311,
+          0.53589,
+          0.55024,
+          0.62679,
+          0.63636,
+          0.6555,
+          0.94737,
+          0.95215,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.07051,
+          0.08333,
+          0.10256,
+          0.12821,
+          0.13462,
+          0.1859,
+          0.19872,
+          0.21154,
+          0.22436,
+          0.25,
+          0.27564,
+          0.28846,
+          0.30769,
+          0.32692,
+          0.33333,
+          0.34615,
+          0.51923,
+          0.53846,
+          0.64744,
+          0.64744,
+          0.74359,
+          0.75641,
+          0.77564,
+          0.77564,
+          0.78205,
+          0.78205,
+          0.79487,
+          0.79487,
+          0.85256,
+          0.85256,
+          0.86538,
+          0.86538,
+          0.89744,
+          0.89744,
+          0.90385,
+          0.90385,
+          0.91026,
+          0.91026,
+          0.91667,
+          0.91667,
+          0.9359,
+          0.9359,
+          0.94231,
+          0.94231,
+          0.95513,
+          0.95513,
+          0.96154,
+          0.96154,
+          0.96795,
+          0.96795,
+          0.97436,
+          0.97436,
+          0.98077,
+          0.98077,
+          0.99359,
+          0.99359,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "auc": 0.985
+      }
+    }
+  ],
+  "tuning_log": {
+    "random_forest": [
+      {
+        "family": "Random Forest",
+        "params": {
+          "n_estimators": 300,
+          "max_depth": 6,
+          "min_samples_leaf": 5,
+          "random_state": 42
+        },
+        "validation_metrics": {
+          "accuracy": 0.9508,
+          "precision": 0.9231,
+          "recall": 0.9375,
+          "f1_score": 0.9302,
+          "roc_auc": 0.9838,
+          "confusion_matrix": [
+            [
+              228,
+              10
+            ],
+            [
+              8,
+              120
+            ]
+          ],
+          "tn": 228,
+          "fp": 10,
+          "fn": 8,
+          "tp": 120,
+          "class_distribution": {
+            "total": 366,
+            "no_rain_0": 238,
+            "rain_1": 128,
+            "no_rain_pct": 65.03,
+            "rain_pct": 34.97
+          }
+        },
+        "selected": false
+      },
+      {
+        "family": "Random Forest",
+        "params": {
+          "n_estimators": 300,
+          "max_depth": 10,
+          "min_samples_leaf": 3,
+          "random_state": 42
+        },
+        "validation_metrics": {
+          "accuracy": 0.9508,
+          "precision": 0.9231,
+          "recall": 0.9375,
+          "f1_score": 0.9302,
+          "roc_auc": 0.9833,
+          "confusion_matrix": [
+            [
+              228,
+              10
+            ],
+            [
+              8,
+              120
+            ]
+          ],
+          "tn": 228,
+          "fp": 10,
+          "fn": 8,
+          "tp": 120,
+          "class_distribution": {
+            "total": 366,
+            "no_rain_0": 238,
+            "rain_1": 128,
+            "no_rain_pct": 65.03,
+            "rain_pct": 34.97
+          }
+        },
+        "selected": false
+      },
+      {
+        "family": "Random Forest",
+        "params": {
+          "n_estimators": 300,
+          "max_depth": null,
+          "min_samples_leaf": 2,
+          "random_state": 42
+        },
+        "validation_metrics": {
+          "accuracy": 0.9536,
+          "precision": 0.9237,
+          "recall": 0.9453,
+          "f1_score": 0.9344,
+          "roc_auc": 0.9825,
+          "confusion_matrix": [
+            [
+              228,
+              10
+            ],
+            [
+              7,
+              121
+            ]
+          ],
+          "tn": 228,
+          "fp": 10,
+          "fn": 7,
+          "tp": 121,
+          "class_distribution": {
+            "total": 366,
+            "no_rain_0": 238,
+            "rain_1": 128,
+            "no_rain_pct": 65.03,
+            "rain_pct": 34.97
+          }
+        },
+        "selected": true
+      },
+      {
+        "family": "Random Forest",
+        "params": {
+          "n_estimators": 300,
+          "max_depth": 8,
+          "min_samples_leaf": 4,
+          "class_weight": "balanced",
+          "random_state": 42
+        },
+        "validation_metrics": {
+          "accuracy": 0.9317,
+          "precision": 0.8652,
+          "recall": 0.9531,
+          "f1_score": 0.9071,
+          "roc_auc": 0.9838,
+          "confusion_matrix": [
+            [
+              219,
+              19
+            ],
+            [
+              6,
+              122
+            ]
+          ],
+          "tn": 219,
+          "fp": 19,
+          "fn": 6,
+          "tp": 122,
+          "class_distribution": {
+            "total": 366,
+            "no_rain_0": 238,
+            "rain_1": 128,
+            "no_rain_pct": 65.03,
+            "rain_pct": 34.97
+          }
+        },
+        "selected": false
+      }
+    ],
+    "gradient_boosting": [
+      {
+        "family": "Gradient Boosting",
+        "params": {
+          "n_estimators": 100,
+          "learning_rate": 0.05,
+          "max_depth": 2,
+          "subsample": 0.85,
+          "random_state": 42
+        },
+        "validation_metrics": {
+          "accuracy": 0.9508,
+          "precision": 0.9231,
+          "recall": 0.9375,
+          "f1_score": 0.9302,
+          "roc_auc": 0.9846,
+          "confusion_matrix": [
+            [
+              228,
+              10
+            ],
+            [
+              8,
+              120
+            ]
+          ],
+          "tn": 228,
+          "fp": 10,
+          "fn": 8,
+          "tp": 120,
+          "class_distribution": {
+            "total": 366,
+            "no_rain_0": 238,
+            "rain_1": 128,
+            "no_rain_pct": 65.03,
+            "rain_pct": 34.97
+          }
+        },
+        "selected": true
+      },
+      {
+        "family": "Gradient Boosting",
+        "params": {
+          "n_estimators": 150,
+          "learning_rate": 0.05,
+          "max_depth": 3,
+          "subsample": 0.85,
+          "random_state": 42
+        },
+        "validation_metrics": {
+          "accuracy": 0.9508,
+          "precision": 0.9231,
+          "recall": 0.9375,
+          "f1_score": 0.9302,
+          "roc_auc": 0.9838,
+          "confusion_matrix": [
+            [
+              228,
+              10
+            ],
+            [
+              8,
+              120
+            ]
+          ],
+          "tn": 228,
+          "fp": 10,
+          "fn": 8,
+          "tp": 120,
+          "class_distribution": {
+            "total": 366,
+            "no_rain_0": 238,
+            "rain_1": 128,
+            "no_rain_pct": 65.03,
+            "rain_pct": 34.97
+          }
+        },
+        "selected": false
+      },
+      {
+        "family": "Gradient Boosting",
+        "params": {
+          "n_estimators": 100,
+          "learning_rate": 0.1,
+          "max_depth": 3,
+          "random_state": 42
+        },
+        "validation_metrics": {
+          "accuracy": 0.9454,
+          "precision": 0.9154,
+          "recall": 0.9297,
+          "f1_score": 0.9225,
+          "roc_auc": 0.9815,
+          "confusion_matrix": [
+            [
+              227,
+              11
+            ],
+            [
+              9,
+              119
+            ]
+          ],
+          "tn": 227,
+          "fp": 11,
+          "fn": 9,
+          "tp": 119,
+          "class_distribution": {
+            "total": 366,
+            "no_rain_0": 238,
+            "rain_1": 128,
+            "no_rain_pct": 65.03,
+            "rain_pct": 34.97
+          }
+        },
+        "selected": false
+      },
+      {
+        "family": "Gradient Boosting",
+        "params": {
+          "n_estimators": 200,
+          "learning_rate": 0.03,
+          "max_depth": 3,
+          "subsample": 0.8,
+          "random_state": 42
+        },
+        "validation_metrics": {
+          "accuracy": 0.9508,
+          "precision": 0.9231,
+          "recall": 0.9375,
+          "f1_score": 0.9302,
+          "roc_auc": 0.9841,
+          "confusion_matrix": [
+            [
+              228,
+              10
+            ],
+            [
+              8,
+              120
+            ]
+          ],
+          "tn": 228,
+          "fp": 10,
+          "fn": 8,
+          "tp": 120,
+          "class_distribution": {
+            "total": 366,
+            "no_rain_0": 238,
+            "rain_1": 128,
+            "no_rain_pct": 65.03,
+            "rain_pct": 34.97
+          }
+        },
+        "selected": false
+      }
+    ]
+  }
+}
